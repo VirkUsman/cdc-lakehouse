@@ -46,6 +46,11 @@ def run_dbt(root: str | Path, *args: str, quiet: bool = True) -> DbtResult:
     t0 = time.perf_counter()
     res = dbtRunner().invoke(cmd)
     seconds = time.perf_counter() - t0
+    # dbt keeps its adapter, and so the DuckDB file handle, alive after a run.
+    # Release it so the warehouse can be opened by the caller.
+    from dbt.adapters.factory import reset_adapters
+
+    reset_adapters()
     nodes: dict[str, str] = {}
     if res.result is not None and hasattr(res.result, "__iter__"):
         for r in res.result:

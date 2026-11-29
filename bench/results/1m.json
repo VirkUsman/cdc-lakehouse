@@ -1,0 +1,66 @@
+{
+  "generate": {
+    "events": 1000000,
+    "lines": 1020182,
+    "seconds": 6.538959415993304,
+    "events_per_sec": 152929.53150223743,
+    "jsonl_mb": 352.14375
+  },
+  "ingest_initial": {
+    "lines": 945923,
+    "seconds": 1.7476389149960596,
+    "lines_per_sec": 541257.6888070342
+  },
+  "dbt_initial_run_s": 0.4603235419926932,
+  "ingest_last_batch": {
+    "lines": 74259,
+    "seconds": 0.17228625000279862,
+    "lines_per_sec": 431021.04781312344
+  },
+  "dbt_incremental_run_s": 0.23435374999826308,
+  "dbt_full_refresh_run_s": 0.2764647919975687,
+  "speedup_incremental_vs_full": 1.1796900710981484,
+  "incremental_equals_full_refresh": {
+    "silver_orders": {
+      "rows": 318196,
+      "diff_rows": 0
+    },
+    "silver_customers": {
+      "rows": 6961,
+      "diff_rows": 0
+    },
+    "gold_daily_revenue": {
+      "rows": 40,
+      "diff_rows": 0
+    },
+    "gold_customer_value": {
+      "rows": 6961,
+      "diff_rows": 0
+    }
+  },
+  "dbt_test_s": 0.32590075000189245,
+  "dbt_tests": {
+    "total": 21,
+    "passed": 20,
+    "not_passed": {
+      "cdc_lakehouse-on-run-start-0": "success"
+    }
+  },
+  "sizes_mb": {
+    "events_jsonl": 352.14375,
+    "bronze_parquet": 15.570397,
+    "warehouse_duckdb": 11.808768
+  },
+  "rows": {
+    "silver_orders": 318196,
+    "silver_customers": 6961,
+    "gold_daily_revenue": 40,
+    "gold_customer_value": 6961
+  },
+  "meta": {
+    "machine": "macOS-27.2.1-arm64-arm-64bit",
+    "cpus": 10,
+    "python": "3.11.17",
+    "duckdb": "2.0.1"
+  }
+}

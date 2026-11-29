@@ -1,0 +1,8 @@
+.venv
+.git
+data
+tests
+bench
+__pycache__
+*.egg-info
+*.duckdb
