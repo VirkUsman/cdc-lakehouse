@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: silver_orders
+    description: Current state of every order, one row per order_id. Deleted orders stay as tombstones.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: _lsn
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [new, paid, shipped, delivered, cancelled]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_customers')
+                field: customer_id
+              config:
+                where: "not _is_deleted"
+      - name: _is_deleted
+        data_tests: [not_null]
+
+  - name: silver_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [free, plus, pro]
+
+  - name: gold_daily_revenue
+    columns:
+      - name: day_country
+        data_tests: [unique, not_null]
+      - name: orders
+        data_tests: [not_null]
+
+  - name: gold_customer_value
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]

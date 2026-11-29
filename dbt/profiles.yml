@@ -1,0 +1,9 @@
+cdc_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('CDC_WAREHOUSE') }}"
+      threads: 4
+      settings:
+        threads: 8

@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Partitioned Parquet written by cdc_lakehouse.ingest, one event per row.
+    meta:
+      external_location: >-
+        read_parquet('{{ env_var('CDC_BRONZE') }}/{name}/*/*.parquet',
+        hive_partitioning=true, union_by_name=true)
+    tables:
+      - name: orders
+      - name: customers

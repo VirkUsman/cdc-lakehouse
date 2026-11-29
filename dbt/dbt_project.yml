@@ -1,0 +1,20 @@
+name: cdc_lakehouse
+version: "0.1.0"
+config-version: 2
+profile: cdc_lakehouse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+on-run-start:
+  - "{{ cdc_create_watermark_table() }}"
+
+models:
+  cdc_lakehouse:
+    silver:
+      +materialized: incremental
+      +incremental_strategy: delete+insert
+      +on_schema_change: append_new_columns
+    gold:
+      +materialized: table
